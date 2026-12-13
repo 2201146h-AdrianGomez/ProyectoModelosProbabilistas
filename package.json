@@ -4,7 +4,7 @@
   "description": "Construye, visualiza y consulta redes bayesianas con eliminación de variables. Funciona en el navegador.",
   "private": true,
   "scripts": {
-    "test": "node pruebas/pruebas.js",
+    "test": "node pruebas/pruebas.js && node pruebas/pruebas-hmm.js",
     "ejemplos": "node herramientas/generar-ejemplos.js"
   },
   "engines": {
