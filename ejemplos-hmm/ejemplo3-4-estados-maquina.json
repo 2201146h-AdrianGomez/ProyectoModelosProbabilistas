@@ -1,0 +1,28 @@
+{
+  "formato": "modelo-oculto-markov",
+  "version": 1,
+  "nombre": "Desgaste de una máquina",
+  "descripcion": "El estado interno de la máquina (Nueva, Buena, Desgastada, Falla) no se ve; solo se mide el sonido del sensor.",
+  "estados": ["Nueva", "Buena", "Desgastada", "Falla"],
+  "simbolos": ["Silencio", "Zumbido", "Vibración"],
+  "pi": [0.7, 0.2, 0.1, 0],
+  "A": [
+    [0.8, 0.15, 0.05, 0],
+    [0, 0.7, 0.25, 0.05],
+    [0, 0, 0.7, 0.3],
+    [0, 0, 0, 1]
+  ],
+  "B": [
+    [0.8, 0.15, 0.05],
+    [0.5, 0.4, 0.1],
+    [0.2, 0.4, 0.4],
+    [0.05, 0.25, 0.7]
+  ],
+  "problema": "aprendizaje",
+  "secuencias": [
+    ["Silencio", "Silencio", "Zumbido", "Vibración", "Vibración"],
+    ["Silencio", "Silencio", "Zumbido", "Silencio", "Vibración", "Zumbido"],
+    ["Zumbido", "Zumbido", "Silencio", "Zumbido", "Zumbido", "Zumbido"],
+    ["Zumbido", "Zumbido", "Vibración", "Vibración", "Vibración", "Zumbido"]
+  ]
+}

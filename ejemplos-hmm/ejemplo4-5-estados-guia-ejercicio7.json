@@ -1,0 +1,29 @@
+{
+  "formato": "modelo-oculto-markov",
+  "version": 1,
+  "nombre": "Guía ejercicio 7",
+  "descripcion": "Modelo del ejercicio 7 de la guía de estudio (5 estados, 3 símbolos, π uniforme), observación v2, v1, v3, v2. Resultado correcto P(O|λ)=0.00909798 (la guía usa b₂(v1)=0.6 en un paso y obtiene 0.01173, pero la fila del estado 2 de B es 0.2, 0.4, 0.4).",
+  "estados": ["S1", "S2", "S3", "S4", "S5"],
+  "simbolos": ["v1", "v2", "v3"],
+  "pi": [0.2, 0.2, 0.2, 0.2, 0.2],
+  "A": [
+    [0.4, 0.3, 0.1, 0.1, 0.1],
+    [0.2, 0.4, 0.1, 0.2, 0.1],
+    [0.1, 0.1, 0.5, 0.2, 0.1],
+    [0.1, 0.2, 0.2, 0.4, 0.1],
+    [0.05, 0.05, 0.1, 0.1, 0.7]
+  ],
+  "B": [
+    [0.5, 0.3, 0.2],
+    [0.2, 0.4, 0.4],
+    [0.6, 0.3, 0.1],
+    [0.4, 0.4, 0.2],
+    [0.7, 0.2, 0.1]
+  ],
+  "problema": "evaluacion",
+  "secuencias": [
+    ["v2", "v1", "v3", "v2"],
+    ["v1", "v3", "v1", "v1", "v2"],
+    ["v3", "v3", "v1", "v2", "v2"]
+  ]
+}

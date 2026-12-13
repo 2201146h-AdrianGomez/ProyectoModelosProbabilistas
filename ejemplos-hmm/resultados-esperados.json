@@ -1,0 +1,150 @@
+{
+  "descripcion": "Resultados de referencia calculados por enumeración de todas las trayectorias, para comparar con Forward, Viterbi y Baum-Welch.",
+  "ejemplos": [
+    {
+      "archivo": "ejemplo1-2-estados-clima-paraguas.json",
+      "estados": 2,
+      "simbolos": 2,
+      "metodo": "enumeración de las 4 trayectorias posibles",
+      "observacion": [
+        "Sin paraguas",
+        "Con paraguas"
+      ],
+      "evaluacion": {
+        "pO": 0.20900000000000002
+      },
+      "decodificacion": {
+        "camino": [
+          "Soleado",
+          "Lluvioso"
+        ],
+        "probabilidad": 0.1296
+      },
+      "aprendizaje": {
+        "secuencias": 3,
+        "iteraciones": 20,
+        "logVerosimilitudFinal": -7.638180977961367
+      }
+    },
+    {
+      "archivo": "ejemplo2-3-estados-actividades.json",
+      "estados": 3,
+      "simbolos": 3,
+      "metodo": "enumeración de las 243 trayectorias posibles",
+      "observacion": [
+        "Caminar",
+        "Caminar",
+        "Comprar",
+        "Limpiar",
+        "Limpiar"
+      ],
+      "evaluacion": {
+        "pO": 0.005775765299999994
+      },
+      "decodificacion": {
+        "camino": [
+          "Soleado",
+          "Soleado",
+          "Nublado",
+          "Lluvioso",
+          "Lluvioso"
+        ],
+        "probabilidad": 0.00069984
+      },
+      "aprendizaje": {
+        "secuencias": 3,
+        "iteraciones": 20,
+        "logVerosimilitudFinal": -10.923989461985496
+      }
+    },
+    {
+      "archivo": "ejemplo3-4-estados-maquina.json",
+      "estados": 4,
+      "simbolos": 3,
+      "metodo": "enumeración de las 1024 trayectorias posibles",
+      "observacion": [
+        "Silencio",
+        "Silencio",
+        "Zumbido",
+        "Vibración",
+        "Vibración"
+      ],
+      "evaluacion": {
+        "pO": 0.010789178399999998
+      },
+      "decodificacion": {
+        "camino": [
+          "Nueva",
+          "Nueva",
+          "Desgastada",
+          "Falla",
+          "Falla"
+        ],
+        "probabilidad": 0.0010536960000000002
+      },
+      "aprendizaje": {
+        "secuencias": 4,
+        "iteraciones": 20,
+        "logVerosimilitudFinal": -19.281038050841666
+      }
+    },
+    {
+      "archivo": "ejemplo4-5-estados-guia-ejercicio7.json",
+      "estados": 5,
+      "simbolos": 3,
+      "metodo": "enumeración de las 625 trayectorias posibles",
+      "observacion": [
+        "v2",
+        "v1",
+        "v3",
+        "v2"
+      ],
+      "evaluacion": {
+        "pO": 0.009097980000000018
+      },
+      "decodificacion": {
+        "camino": [
+          "S1",
+          "S1",
+          "S2",
+          "S2"
+        ],
+        "probabilidad": 0.00023040000000000002
+      },
+      "aprendizaje": {
+        "secuencias": 3,
+        "iteraciones": 20,
+        "logVerosimilitudFinal": -10.768424982770798
+      }
+    },
+    {
+      "archivo": "ejemplo5-6-estados-guia-ejercicio8.json",
+      "estados": 6,
+      "simbolos": 4,
+      "metodo": "enumeración de las 1296 trayectorias posibles",
+      "observacion": [
+        "v3",
+        "v1",
+        "v4",
+        "v2"
+      ],
+      "evaluacion": {
+        "pO": 0.0035220899099999976
+      },
+      "decodificacion": {
+        "camino": [
+          "S1",
+          "S1",
+          "S1",
+          "S1"
+        ],
+        "probabilidad": 0.0001125
+      },
+      "aprendizaje": {
+        "secuencias": 3,
+        "iteraciones": 20,
+        "logVerosimilitudFinal": -9.373948250568649
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "formato": "modelo-oculto-markov",
+  "version": 1,
+  "nombre": "Clima y paraguas",
+  "descripcion": "Un guardia de un edificio sin ventanas ve cada día si los visitantes traen paraguas; el clima (oculto) es Soleado o Lluvioso.",
+  "estados": ["Soleado", "Lluvioso"],
+  "simbolos": ["Sin paraguas", "Con paraguas"],
+  "pi": [0.6, 0.4],
+  "A": [
+    [0.7, 0.3],
+    [0.4, 0.6]
+  ],
+  "B": [
+    [0.9, 0.1],
+    [0.2, 0.8]
+  ],
+  "problema": "evaluacion",
+  "secuencias": [
+    ["Sin paraguas", "Con paraguas"],
+    ["Sin paraguas", "Sin paraguas", "Con paraguas", "Sin paraguas", "Sin paraguas"],
+    ["Con paraguas", "Con paraguas", "Sin paraguas", "Sin paraguas", "Sin paraguas"]
+  ]
+}
