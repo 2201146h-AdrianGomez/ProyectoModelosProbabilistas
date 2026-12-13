@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redes Bayesianas · Eliminación de variables</title>
-  <meta name="description" content="Construye, visualiza y consulta redes bayesianas con el método de eliminación de variables.">
+  <title>Modelos probabilistas · Redes bayesianas y HMM</title>
+  <meta name="description" content="Construye, visualiza y resuelve redes bayesianas (eliminación de variables) y modelos ocultos de Markov (Forward-Backward, Viterbi y Baum-Welch).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ccircle cx='9' cy='9' r='3.5' fill='white'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='white'/%3E%3Ccircle cx='16' cy='23' r='3.5' fill='white'/%3E%3Cpath d='M9 9l7 14M23 9l-7 14' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -13,12 +13,19 @@
     <div class="marca">
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><circle cx="9" cy="9" r="3.5" fill="#fff"/><circle cx="23" cy="9" r="3.5" fill="#fff"/><circle cx="16" cy="23" r="3.5" fill="#fff"/><path d="M9 9l7 14M23 9l-7 14" stroke="#fff" stroke-width="2"/></svg>
       <div class="marca-texto">
-        <strong>Redes Bayesianas</strong>
-        <span>Eliminación de variables</span>
+        <strong>Modelos probabilistas</strong>
+        <span id="marcaSub">Redes bayesianas y HMM</span>
       </div>
     </div>
 
-    <input id="nombreRed" class="nombre-red" type="text" value="Mi red bayesiana" maxlength="60" aria-label="Nombre de la red" spellcheck="false">
+    <button id="btnProblema" class="chip-problema" type="button" title="Cambiar el tipo de problema" aria-label="Cambiar el tipo de problema" hidden>
+      <span class="chip-problema-etq">Problema</span>
+      <strong id="chipProblemaTitulo"></strong>
+      <span id="chipProblemaAlgoritmo" class="chip-problema-alg"></span>
+      <span aria-hidden="true">▾</span>
+    </button>
+
+    <input id="nombreRed" class="nombre-red" type="text" value="Mi red bayesiana" maxlength="60" aria-label="Nombre del modelo" spellcheck="false">
 
     <nav class="acciones" aria-label="Acciones">
       <button id="btnNueva" class="btn" type="button">Nueva</button>
@@ -34,7 +41,7 @@
     <input id="archivoEntrada" type="file" accept=".json,application/json" hidden>
   </header>
 
-  <main class="cuerpo">
+  <main class="cuerpo" id="espacioRed" hidden>
     <!-- ======================= Panel izquierdo: editor ======================= -->
     <aside class="panel panel-izq" aria-label="Editor de la red">
       <section class="seccion">
@@ -84,6 +91,55 @@
     </aside>
   </main>
 
+  <!-- ======================= Espacio de trabajo: HMM ======================= -->
+  <main class="cuerpo cuerpo-hmm" id="espacioHmm" hidden>
+    <aside class="panel panel-izq" aria-label="Editor del modelo oculto de Markov">
+      <section class="seccion">
+        <div id="hmmEstadoModelo" class="estado-red"></div>
+      </section>
+      <div id="hmmEditor"></div>
+    </aside>
+
+    <section class="centro" aria-label="Diagrama y retícula">
+      <div class="lienzo-barra">
+        <div class="leyenda">
+          <span id="hmmLeyendaCamino" class="ley"><i class="punto consulta"></i>Camino de Viterbi</span>
+          <span class="ley ley-ayuda">Arrastra los estados · grosor = probabilidad (pasa el cursor sobre una flecha para ver el valor)</span>
+        </div>
+        <button id="btnReorganizarHmm" class="btn btn-suave" type="button">Reorganizar</button>
+      </div>
+      <div class="lienzo lienzo-hmm">
+        <svg id="hmmDiagrama" viewBox="0 0 760 470" role="img" aria-label="Diagrama de estados del modelo oculto de Markov" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="visual-hmm">
+        <div class="visual-cab"><strong id="hmmVisualTitulo">Retícula (trellis)</strong></div>
+        <div id="hmmVisual"></div>
+      </div>
+    </section>
+
+    <aside class="panel panel-der" aria-label="Problema, datos y resultados">
+      <section class="seccion"><div id="hmmProblema"></div></section>
+      <section class="seccion">
+        <h2>Datos</h2>
+        <div id="hmmDatos"></div>
+      </section>
+      <section class="seccion">
+        <h2>Resultado</h2>
+        <div id="hmmResultado" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ===================== Pantalla inicial: tipo de problema ===================== -->
+  <div id="selector" class="selector" role="dialog" aria-modal="true" aria-labelledby="selectorTitulo" hidden>
+    <div class="selector-caja">
+      <h1 id="selectorTitulo">¿Qué problema quieres resolver?</h1>
+      <p class="selector-sub">Elige el tipo de problema. El programa decide por ti qué algoritmo corresponde.</p>
+      <div id="selectorTarjetas" class="selector-tarjetas"></div>
+      <p class="selector-pie">Puedes cambiar de problema en cualquier momento desde la barra superior; tu trabajo se conserva.</p>
+    </div>
+  </div>
+
   <dialog id="dialogo" class="dialogo">
     <h3 class="dlg-titulo"></h3>
     <div class="dlg-cuerpo"></div>
@@ -93,18 +149,23 @@
   <div id="toasts" class="toasts" aria-live="polite"></div>
   <div class="aviso-arrastre" aria-hidden="true">Suelta aquí un archivo .json para abrirlo</div>
 
-  <!-- Parte 1: núcleo -->
+  <!-- Parte 1: núcleo (redes bayesianas y HMM) -->
   <script src="js/nucleo/red.js"></script>
   <script src="js/nucleo/inferencia.js"></script>
+  <script src="js/nucleo/hmm.js"></script>
   <!-- Parte 3: archivos y salidas -->
   <script src="js/archivos/almacenamiento.js"></script>
   <script src="js/archivos/ejemplos-data.js"></script>
+  <script src="js/archivos/hmm-almacenamiento.js"></script>
+  <script src="js/archivos/ejemplos-hmm-data.js"></script>
   <!-- Parte 2: interfaz -->
   <script src="js/interfaz/util.js"></script>
   <script src="js/interfaz/grafo.js"></script>
   <script src="js/interfaz/editor.js"></script>
   <script src="js/interfaz/consulta.js"></script>
+  <script src="js/interfaz/hmm-ui.js"></script>
   <script src="js/archivos/informe.js"></script>
+  <script src="js/archivos/hmm-informe.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -1253,6 +1253,495 @@ body.arrastrando .aviso-arrastre {
   display: grid;
 }
 
+/* ======================= tipo de problema y modelos ocultos de Markov ======================= */
+
+/* Botón de la barra que muestra el problema elegido */
+.chip-problema {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  background: var(--indigo-suave);
+  color: var(--tinta);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip-problema:hover {
+  border-color: #a5b0f5;
+  background: #e3e6ff;
+}
+
+.chip-problema strong {
+  white-space: nowrap;
+}
+
+.chip-problema-etq {
+  color: var(--tinta-3);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chip-problema-alg {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--hoja);
+  border: 1px solid var(--linea);
+  color: var(--indigo-oscuro);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Pantalla de selección */
+.selector {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background:
+    linear-gradient(to right, rgba(79, 70, 229, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--fondo);
+}
+
+.selector-caja {
+  width: min(1080px, 100%);
+}
+
+.selector-caja h1 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.selector-sub {
+  margin: 0 0 22px;
+  color: var(--tinta-2);
+  font-size: 16px;
+}
+
+.selector-pie {
+  margin: 18px 0 0;
+  color: var(--tinta-3);
+  font-size: 13px;
+}
+
+.selector-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tarjeta-problema {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 14px;
+  background: var(--hoja);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+
+.tarjeta-problema:hover,
+.tarjeta-problema:focus-visible {
+  border-color: var(--indigo);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.16);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.tarjeta-problema.actual {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
+}
+
+.tarjeta-problema strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.tp-familia {
+  color: var(--indigo-oscuro);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tp-pregunta {
+  color: var(--tinta);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tp-datos {
+  color: var(--tinta-3);
+  font-size: 12.5px;
+}
+
+.tp-algoritmo {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--linea-fuerte);
+}
+
+.tp-algoritmo small {
+  color: var(--tinta-3);
+  font-size: 11.5px;
+}
+
+.tp-algoritmo b {
+  color: var(--consulta-texto);
+  font-size: 15px;
+}
+
+/* Espacio de trabajo HMM */
+.cuerpo-hmm {
+  grid-template-columns: 340px minmax(0, 1fr) 430px;
+}
+
+.lienzo-hmm {
+  flex: 1 1 55%;
+  min-height: 250px;
+}
+
+#hmmDiagrama {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--sans);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.visual-hmm {
+  flex: 0 0 auto;
+  max-height: 42%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--linea);
+  background: var(--hoja);
+}
+
+.visual-cab {
+  padding: 8px 16px 2px;
+  font-size: 13px;
+}
+
+.visual-scroll {
+  max-width: 100%;
+  overflow: auto;
+  padding: 2px 12px 8px;
+}
+
+.btn-chico {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 12.5px;
+}
+
+.num-estado {
+  flex: none;
+  width: 20px;
+  color: var(--tinta-3);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.cpt-titulo.chico {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.celda-prob.invalida {
+  border-color: var(--mal);
+  background: var(--mal-fondo);
+}
+
+table.cpt .th-estado {
+  max-width: 78px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+table.cpt td .celda-prob {
+  width: 64px;
+}
+
+th.th-num {
+  text-align: right;
+}
+
+.etiqueta.sin-margen {
+  margin: 0;
+  flex: 1;
+}
+
+.fila .campo-chico[type='number'] {
+  width: 92px;
+  flex: none;
+}
+
+.fila select.campo-chico {
+  width: 170px;
+  flex: none;
+}
+
+/* Problema elegido y datos */
+.problema-actual {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.problema-actual strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.problema-actual p {
+  margin: 0;
+}
+
+.problema-etq {
+  color: var(--tinta-3);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.algoritmo-auto {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--consulta);
+  border-radius: var(--radio-chico);
+  background: var(--consulta-fondo);
+  color: var(--consulta-texto);
+  font-size: 13px;
+}
+
+.algoritmo-auto b {
+  font-size: 15px;
+}
+
+.problema-actual .btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.lista-secuencias {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.secuencia {
+  padding: 8px 10px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chico);
+  background: var(--fondo);
+}
+
+.secuencia.activa {
+  border-color: var(--indigo);
+  background: var(--hoja);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
+}
+
+.secuencia-cab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.secuencia-cab .ayuda {
+  flex: 1;
+  margin: 0;
+}
+
+.chips-seq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 26px;
+}
+
+.chip-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid var(--evidencia);
+  border-radius: 999px;
+  background: var(--evidencia-fondo);
+  color: var(--evidencia-texto);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.chip-seq small {
+  color: var(--evidencia);
+  font-size: 10.5px;
+}
+
+.chip-seq button {
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--evidencia-texto);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chip-seq button:hover {
+  background: rgba(217, 119, 6, 0.2);
+}
+
+.botones-simbolo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Resultados HMM */
+.gran-num {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.camino-viterbi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.flecha-camino {
+  color: var(--tinta-3);
+}
+
+.tabla-res {
+  max-height: 320px;
+  overflow: auto;
+}
+
+table.mini-tabla td.resalta {
+  background: var(--consulta-fondo);
+  color: var(--consulta-texto);
+  font-weight: 700;
+}
+
+table.mini-tabla tr.ganador td {
+  background: var(--consulta-fondo);
+  font-weight: 650;
+}
+
+td.celda-click {
+  cursor: pointer;
+}
+
+td.celda-click:hover {
+  background: var(--indigo-suave);
+}
+
+td.celda-click:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: -2px;
+}
+
+td.celda-sel {
+  box-shadow: inset 0 0 0 2px var(--indigo);
+}
+
+.paso-detalle {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--radio-chico);
+  background: var(--fondo);
+  font-size: 13px;
+}
+
+.paso-detalle p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.paso-detalle table {
+  margin-top: 6px;
+}
+
+.detalle {
+  margin-top: 2px;
+}
+
+@media (max-width: 1180px) {
+  .cuerpo-hmm {
+    grid-template-columns: 300px minmax(0, 1fr) 380px;
+  }
+
+  .selector-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .cuerpo-hmm {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lienzo-hmm {
+    flex: none;
+    height: 420px;
+  }
+
+  .visual-hmm {
+    max-height: none;
+  }
+
+  .selector-tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .chip-problema {
+    order: 2;
+  }
+}
+
 /* ============================== pantallas pequeñas ============================== */
 
 @media (max-width: 1180px) {
